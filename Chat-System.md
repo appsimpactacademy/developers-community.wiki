@@ -6,9 +6,15 @@ This document will walk you through the steps to integrate the chat system into 
 
 1. Here we need to first create the chatroom model which is creating chatroom between both connected user when user accept the connection.
 
-> `rails generate migration CreateChatrooms user1:references{to_table: :users} user2:references{to_table: :users}`
+ > `rails generate model chatroom user1:references user2:references`
+   
+   * And after running this modify the migration file and change this lines.
+
+ >  `t.references :user1, null: false, foreign_key: { to_table: :users }`
+
+ > `t.references :user2, null: false, foreign_key: { to_table: :users }`
     
-   * This will execute the migration and create the chatrooms table with the user1 and user2 columns as foreign keys referencing the users table. 
+   * Now run **rails db:migrate** this will execute the migration and create the chatrooms table with the user1 and user2 columns as foreign keys referencing the users table. 
    * ### Here we need to define association in the **user and chatroom** model
    
    **User:-**
@@ -57,6 +63,50 @@ This document will walk you through the steps to integrate the chat system into 
  > `Chatroom.create(user1: @connection.requested, user2: @connection.received)`  
  
  4. Now we need to setup the stimulus reflex settings.
+   
+   * Run this line it will add the stimulus_reflex gem to our gemfile.
+      
+ > `bundle add stimulus_reflex --version 3.5.0.pre8`
+   
+   * Now install the stimulus reflex for this you need to run this command.
+
+ > `rake stimulus_reflex:install`
+   
+   * This command creates multiple files. Now go to the **app/javascript/controllers/index.js** and update this code with existing code.
+
+    import StimulusReflex from "stimulus_reflex"; // <-- add this
+    import { application } from "controllers/application"
+    import { cable } from "@hotwired/turbo-rails"; // <-- add this
+
+    // Eager load all controllers defined in the import map under controllers/**/*_controller
+    import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
+    eagerLoadControllersFrom("controllers", application)
+
+    // Lazy load controllers as they appear in the DOM (remember not to preload controllers in import map!)
+    // import { lazyLoadControllersFrom } from "@hotwired/stimulus-loading"
+    // lazyLoadControllersFrom("controllers", application)
+
+    // initialize StimulusReflex w/top-level await
+    const consumer = await cable.getConsumer()
+    StimulusReflex.initialize(application, { consumer, debug: true });
+
+   * Go to the **config/initializers/stimulus_reflex.rb** and past this code bottom of the file.
+     
+     `StimulusReflex.configure do |config|`
+
+     `config.on_failed_sanity_checks = :warn`
+
+     `end`
+
+   * After setup all this things run rails assets:precompile it will compile all js files and changes. After that run rails s and open the 
+     browser. open developer console. you can see this error on the console. For solving this follow the next step.
+
+     `Uncaught TypeError: Failed to resolve module specifier "stimulus_reflex". Relative references must start with either "/", "./", or 
+      "../".`
+
+   * Now map stimulus reflex to the importmap.rb file. run this command it will add all the require files.
+     
+      `bin/importmap pin stimulus_reflex@3.5.0-pre8`
 
     
  
