@@ -101,13 +101,142 @@ This document will walk you through the steps to integrate the chat system into 
    * After setup all this things run rails assets:precompile it will compile all js files and changes. After that run rails s and open the 
      browser. open developer console. you can see this error on the console. For solving this follow the next step.
 
-     `Uncaught TypeError: Failed to resolve module specifier "stimulus_reflex". Relative references must start with either "/", "./", or 
-      "../".`
+   > `Uncaught TypeError: Failed to resolve module specifier "stimulus_reflex". Relative references must start with either "/", "./", or      "../".`
 
    * Now map stimulus reflex to the importmap.rb file. run this command it will add all the require files.
      
-      `bin/importmap pin stimulus_reflex@3.5.0-pre8`
+   >  `bin/importmap pin stimulus_reflex@3.5.0-pre8`
 
+   * Go to the app/channels/application_cable/connection.rb and past this code.
+     
+      `identified_by :current_user`
+
+      `def connect`
+
+      `self.current_user = find_verified_user`
+
+      `end`
+
+      `protected`
+
+      `def find_verified_user`
+
+      `if (current_user = env["warden"].user)`
+
+      `current_user`
+
+      `else`
+
+      `reject_unauthorized_connection`
+
+      `end`
+
+      `end`
+
+  * identified_by :current_user: This line defines an identifier for the connection. It means that each WebSocket connection will have an 
+    associated current_user, which represents the user connected to the WebSocket. This identifier can be used to access and track the user 
+    associated with the connection.
+
+  * connect method: This method is called when a client establishes a WebSocket connection with the server. Its primary purpose is to set the 
+    current_user for the connection by calling the find_verified_user method.
+
+  * find_verified_user method: This method is responsible for determining the user associated with the WebSocket connection. It checks if 
+    there is a user authenticated with the current session (via Devise or another authentication mechanism). Here's what it does:
+
+       * It looks for the current_user in the env hash. The env hash typically contains information about the current request, including user 
+         authentication data.
+
+       * If a current_user is found in the env hash (i.e., the user is authenticated), it sets current_user to that user.
+
+       * If no authenticated user is found, it calls reject_unauthorized_connection. This method is used to reject unauthorized connections, 
+         preventing unauthenticated users from establishing WebSocket connections to your application.
+
+  * In summary, this code is part of the WebSocket connection handling mechanism in your Ruby on Rails application. It ensures that WebSocket 
+    connections are associated with authenticated users (if available) and rejects connections from unauthenticated users. The current_user 
+    identifier is then available for use in your Action Cable channels to perform actions based on the authenticated user's identity.
+
+  5. Now create the chat channel for brodcasting the messages. Run this command on terminal.
     
+  > `rails g channel chat`
+    
+  *  The ChatChannel is responsible for managing WebSocket connections related to chat functionality. When a client subscribes to this 
+     channel with a specific chatroom ID, it begins to receive real-time updates and messages specific to that chatroom. If the chatroom 
+     doesn't exist, the subscription is rejected. This mechanism enables real-time chat functionality in your Ruby on Rails application.
+
+  *  Now we are done with all the setup. Now we are going to create view and use the chat_controller.js and chat_reflex.rb file for 
+     performing real time chat.
+
+  6. Create the message controller with index action where we shows the all the connected users in the list for the particular user.
+
+  * Run this command it will generate message controller with index action.
  
-    
+  > `rails g controller messages index`
+     
+  * Now add the link in header after **My Network** for navigating to the message index page. Go to views/shared/_header.html.erb. And past this code after **My Network** link. And also change the routes.
+
+   `<li class="nav-item"> <%= link_to 'Messages', messages_path, class: 'nav-link text-white' %> </li>`
+
+    get '/messages', to: 'messages#index'
+
+  * Now we are showing the list of connected users here so add this code to the index action in the controller.
+   
+    `@received_connections = Connection.includes(:received).where(connected_user_id: current_user.id, status: 'accepted')`
+    `@requested_connections = Connection.includes(:requested).where(user_id: current_user.id, status: 'accepted')`
+
+  * Go to views/messages/index.html.erb file. and past this code.
+  
+  ```<!-- char-area -->
+<div class="col-md-10  mx-auto mt-5">
+  <section class="message-area" data-controller='chat'>
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="chat-area">
+            <!-- chatlist -->
+            <div class="chatlist">
+              <div class="modal-dialog-scrollable">
+                <div class="modal-content">
+                  <div class="modal-body">
+                    <!-- chat-list -->
+                    <div class="chat-lists">
+                      <!-- chat-list -->
+                      <div class="chat-list">
+                        <% @requested_connections.each_with_index do |connection, index| %>
+                        <%= link_to 'javascript:void(0);', data: { action: "click->chat#open_chat"}, class: 'chat-window-trigger d-flex mt-4', id: "user-#{index}" do %>
+                        <div class="flex-shrink-0">
+                          <img class="img-fluid" src="https://mehedihtml.com/chatbox/assets/img/user.png" alt="user img">
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                          <h3 class="mt-2" data-user-id="<%= connection.requested.id %>"><%= connection.requested.name %></h3>
+
+                          <span class="active-user"></span>
+                        </div>
+                        <% end %>  
+                        <% end %>
+                        <% @received_connections.each_with_index do |connection, index| %>
+                        <%= link_to 'javascript:void(0);', data: { action: "click->chat#open_chat"}, class: 'chat-window-trigger d-flex mt-4', id: "user-#{index}" do %>
+                        <div class="flex-shrink-0">
+                          <img class="img-fluid" src="https://mehedihtml.com/chatbox/assets/img/user.png" alt="user img">
+                          <span class="active"></span>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                          <h3 class="mt-2" data-user-id="<%= connection.received.id %>"><%= connection.received.name %></h3>
+                        </div>
+                        <% end %>  
+                        <% end %>
+                      </div>
+                      <!-- chat-list -->
+                    </div>
+                    <!-- chat-list -->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- chatlist -->
+          </div>
+          <!-- chatbox -->
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
