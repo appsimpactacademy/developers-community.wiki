@@ -1145,7 +1145,7 @@ class ChatReflex < ApplicationReflex
   def update_messages(other_user)
     user2 = User.find(other_user)
     chatroom = find_chatroom(user2)
-    messages = chatroom ? chatroom.messages.includes(:user,  cover_image_attachment: :blob).order(created_at: :asc) : []
+    messages = chatroom ? chatroom.messages.includes(:user).order(created_at: :asc) : []
 
     render_message_update(messages, other_user)
   end
