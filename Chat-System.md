@@ -1246,6 +1246,12 @@ end
     end
   end`
 
+  * And go to the messages/index.html.erb and update this div.
+   
+    `<div class="chatbox showbox" id="chat-window-container">
+              <%= render partial: 'chat_window', locals: {messages: @messages, chatroom: @chatroom, other_user: @user} %>
+            </div>`
+
   * This controller action initializes instance variables to load accepted connections, prepares a SQL query to find the most recent chatroom based on the user's chat history, and assigns the chatroom, messages, and other user information to instance variables for rendering in the view. It's likely used to display the most recent chatroom and its messages when a user accesses the chat interface in your application.
 
  * There are some icons missing in the chat page design. For solving this go to layouts/application.html.erb and past this link.
