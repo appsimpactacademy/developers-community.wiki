@@ -1237,7 +1237,7 @@ end
 
     if result
       @chatroom = Chatroom.find(result['id'])
-      @messages = @chatroom.messages.includes(:user, cover_image_attachment: :blob).order(created_at: :asc)
+      @messages = @chatroom.messages.includes(:user).order(created_at: :asc)
       @user = @chatroom.user1_id == current_user.id ? @chatroom.user2 : @chatroom.user1
     else
       @chatroom = nil
