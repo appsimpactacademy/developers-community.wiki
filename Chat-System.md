@@ -1202,6 +1202,63 @@ end
  * html: render(partial: 'message', locals: { messages: messages }): This defines the HTML content that should replace the content of the selected DOM element. It renders a partial named 'message' and passes it a local variable called messages containing the updated chat messages. This likely generates the HTML for displaying the chat messages.
 
  * Here we need to create _message.html.erb file in the messages folder to update the message. And past this code 
+   
+   `<% messages.each do |message| %>
+    <% end %>
+    `
+
+ * Right now when you go to the messages page there is no recent chatroom open by default. For that we need to find most recent chatroom. We need to update our messages index action for getting most recent chatroom where last chat performed. For that go to controllers/messages and in the index action update this code.
+
+
+` def index
+    @received_connections = Connection.includes(:received).where(connected_user_id: current_user.id, status: 'accepted')
+    @requested_connections = Connection.includes(:requested).where(user_id: current_user.id, status: 'accepted')
+
+    most_recent_chatroom_query = <<~SQL
+      SELECT
+        chatrooms.*,
+        MAX(messages.created_at) AS most_recent_message_time
+      FROM
+        chatrooms
+      LEFT JOIN messages ON chatrooms.id = messages.chatroom_id
+      WHERE
+        (chatrooms.user1_id = :user_id OR chatrooms.user2_id = :user_id)
+      GROUP BY
+        chatrooms.id
+      ORDER BY
+        most_recent_message_time DESC NULLS LAST
+      LIMIT
+        1
+    SQL
+
+    result = ActiveRecord::Base.connection.execute(
+      ActiveRecord::Base.send(:sanitize_sql_array, [most_recent_chatroom_query, user_id: current_user.id])
+    ).first
+
+    if result
+      @chatroom = Chatroom.find(result['id'])
+      @messages = @chatroom.messages.includes(:user, cover_image_attachment: :blob).order(created_at: :asc)
+      @user = @chatroom.user1_id == current_user.id ? @chatroom.user2 : @chatroom.user1
+    else
+      @chatroom = nil
+      @messages = []
+      @user = nil
+    end
+  end`
+
+  * This controller action initializes instance variables to load accepted connections, prepares a SQL query to find the most recent chatroom based on the user's chat history, and assigns the chatroom, messages, and other user information to instance variables for rendering in the view. It's likely used to display the most recent chatroom and its messages when a user accesses the chat interface in your application.
+
+ * There are some icons missing in the chat page design. For solving this go to layouts/application.html.erb and past this link.
+  
+   `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />`
+
+
+
+
+
+
+
+ 
 
   
 
