@@ -1,4 +1,4 @@
-* # Welcome to the integration guide for our chat system. 
+# Welcome to the integration guide for our chat system. 
 
 This document will walk you through the steps to integrate the chat system into your application for connected users with the help of stimulus and stimulus reflex.
 
@@ -9,23 +9,26 @@ This document will walk you through the steps to integrate the chat system into 
  > `rails generate model chatroom user1:references user2:references`
    
    * And after running this modify the migration file and change this lines.
-
- >  `t.references :user1, null: false, foreign_key: { to_table: :users }`
-
- > `t.references :user2, null: false, foreign_key: { to_table: :users }`
+   
+   ```
+     t.references :user1, null: false, foreign_key: { to_table: :users }
+     t.references :user2, null: false, foreign_key: { to_table: :users }
+   ```
     
    * Now run **rails db:migrate** this will execute the migration and create the chatrooms table with the user1 and user2 columns as foreign keys referencing the users table. 
-   * ### Here we need to define association in the **user and chatroom** model
+   ### Here we need to define association in the **user and chatroom** model
    
    **User:-**
- > `has_many :user1_chatrooms, class_name: 'Chatroom', foreign_key: 'user1_id', dependent: :destroy`
-
- > `has_many :user2_chatrooms, class_name: 'Chatroom', foreign_key: 'user2_id', dependent: :destroy`
+   ```
+     has_many :user1_chatrooms, class_name: 'Chatroom', foreign_key: 'user1_id', dependent: :destroy
+     has_many :user2_chatrooms, class_name: 'Chatroom', foreign_key: 'user2_id', dependent: :destroy
+   ```
 
    **Chatroom:-**
- > `belongs_to :user1, class_name: 'User'`
-
- > `belongs_to :user2, class_name: 'User'`
+   ```
+     belongs_to :user1, class_name: 'User'
+     belongs_to :user2, class_name: 'User'
+   ```
     
  # Explaination:-
 
@@ -51,13 +54,14 @@ This document will walk you through the steps to integrate the chat system into 
 
    * This will execute the migration and create the messages table with themessage column as foreign keys referencing the users and chatroom table.
     
-   * ### Here we need to define association in the **message** model
+   ### Here we need to define association in the **message** model
 
    **message**
     
- > `belongs_to :user`
-
- > `belongs_to :chatroom`
+   ```
+     belongs_to :user
+     belongs_to :chatroom
+   ```
 
    **user**
 
@@ -102,11 +106,11 @@ This document will walk you through the steps to integrate the chat system into 
 
    * Go to the **config/initializers/stimulus_reflex.rb** and past this code bottom of the file.
      
-     `StimulusReflex.configure do |config|`
-
-     `config.on_failed_sanity_checks = :warn`
-
-     `end`
+     ```
+       StimulusReflex.configure do |config|
+         config.on_failed_sanity_checks = :warn
+       end
+     ```
 
    * After setup all this things run rails assets:precompile it will compile all js files and changes. After that run rails s and open the 
      browser. open developer console. you can see this error on the console. For solving this follow the next step.
@@ -119,29 +123,22 @@ This document will walk you through the steps to integrate the chat system into 
 
    * Go to the app/channels/application_cable/connection.rb and past this code.
      
-      `identified_by :current_user`
+      ```
+         identified_by :current_user
+         def connect
+           self.current_user = find_verified_user`
+         end
 
-      `def connect`
+         protected
 
-      `self.current_user = find_verified_user`
-
-      `end`
-
-      `protected`
-
-      `def find_verified_user`
-
-      `if (current_user = env["warden"].user)`
-
-      `current_user`
-
-      `else`
-
-      `reject_unauthorized_connection`
-
-      `end`
-
-      `end`
+         def find_verified_user
+           if (current_user = env["warden"].user)
+             current_user
+           else
+             reject_unauthorized_connection
+           end
+         end
+     ```
 
   * identified_by :current_user: This line defines an identifier for the connection. It means that each WebSocket connection will have an 
     associated current_user, which represents the user connected to the WebSocket. This identifier can be used to access and track the user 
@@ -192,14 +189,20 @@ This document will walk you through the steps to integrate the chat system into 
      
   * Now add the link in header after **My Network** for navigating to the message index page. Go to views/shared/_header.html.erb. And past this code after **My Network** link. And also change the routes.
 
-   `<li class="nav-item"> <%= link_to 'Messages', messages_path, class: 'nav-link text-white' %> </li>`
+   ```
+     <li class="nav-item"> 
+       <%= link_to 'Messages', messages_path, class: 'nav-link text-white' %> 
+     </li>
 
-    get '/messages', to: 'messages#index'
+     get '/messages', to: 'messages#index'
+   ```
 
   * Now we are showing the list of connected users here so add this code to the index action in the controller.
    
-    `@received_connections = Connection.includes(:received).where(connected_user_id: current_user.id, status: 'accepted')`
-    `@requested_connections = Connection.includes(:requested).where(user_id: current_user.id, status: 'accepted')`
+    ```
+       @received_connections = Connection.includes(:received).where(connected_user_id: current_user.id, status: 'accepted')
+       @requested_connections = Connection.includes(:requested).where(user_id: current_user.id, status: 'accepted')
+     ```
 
   * Go to views/messages/index.html.erb file. and past this code.
   
@@ -261,29 +264,29 @@ This document will walk you through the steps to integrate the chat system into 
 ```
 
 
-* Go to the assets/stylesheets/ and create chat.scss here we add all css which we used for our chat pages design.
+  * Go to the assets/stylesheets/ and create chat.scss here we add all css which we used for our chat pages design.
 
    ```
     /* *******************************
-message-area
-******************************** */
+    message-area
+    ******************************** */
 
-.message-area {
-  height: 100vh;
-  overflow: hidden;
-  padding: 30px 0;
-  background: #f5f5f5;
-}
+  .message-area {
+    height: 100vh;
+    overflow: hidden;
+    padding: 30px 0;
+    background: #f5f5f5;
+   }
 
-.chat-area {
-  position: relative;
-  width: 100%;
-  background-color: #fff;
-  border-radius: 0.3rem;
-  height: 90vh;
-  overflow: hidden;
-  min-height: calc(100% - 1rem);
-}
+   .chat-area {
+     position: relative;
+     width: 100%;
+     background-color: #fff;
+     border-radius: 0.3rem;
+     height: 90vh;
+     overflow: hidden;
+     min-height: calc(100% - 1rem);
+   }
 
 .chatlist {
   outline: 0;
@@ -841,45 +844,47 @@ button:focus {
 
  * Now go to app/assets/stylesheets/application.bootstrap.scss  and import out chat.scss file. After importing run rails assets:precompile.
 
-   `@import 'chat';`
+ * `@import 'chat';`
 
 
  7. In the message index page you can see we are using **data-controller='chat'** and **data: { action: "click->chat#open_chat"}**. Here we are using this connecting our stimulus controller and then we use stimulus reflex for performing real time chat.
 
-    * Now run this command it will generate your stimulus controller and stimulus reflex file.
+ * Now run this command it will generate your stimulus controller and stimulus reflex file.
      
-    `rails generate stimulus_reflex Chat`
+ * `rails generate stimulus_reflex Chat`
 
-    * Now in the chat_controller.js file. we import our stimulus reflex file and some other files which we need.
+ * Now in the chat_controller.js file. we import our stimulus reflex file and some other files which we need.
 
     ```
      import StimulusReflex from 'stimulus_reflex';
      import consumer from '../channels/consumer';
     ```
+
   * Now update your code.
-   
-    `
-  export default class extends Controller {
-  connect() {
-    StimulusReflex.register(this)
-  }
 
-  initialize() {
-    // Extract the chatroom ID from the dataset of the chat container
-    const chatroomId = this.element.dataset.chatroomId;
+   ```
+      export default class extends Controller {
+        connect() {
+          StimulusReflex.register(this)
+        }
 
-    consumer.subscriptions.create({ channel: "ChatChannel", room: `chat_${chatroomId}` }, {
-      received: this._cableReceived.bind(this),
-    });
-  }
+        initialize() {
+           // Extract the chatroom ID from the dataset of the chat container
+           const chatroomId = this.element.dataset.chatroomId;
 
-  open_chat(event) {
-    event.preventDefault();
-    const userId = event.target.getAttribute("data-user-id");
+           consumer.subscriptions.create({ channel: "ChatChannel", room: `chat_${chatroomId}` }, {
+             received: this._cableReceived.bind(this),
+           });
+        }
 
-    this.stimulate("Chat#open_chat", userId);
-  }
-}`
+        open_chat(event) {
+           event.preventDefault();
+           const userId = event.target.getAttribute("data-user-id");
+
+           this.stimulate("Chat#open_chat", userId);
+         }
+     }
+ ```
 
  * import StimulusReflex from 'stimulus_reflex';: This line imports StimulusReflex, which is an extension for Stimulus that facilitates real-time, server-driven interactivity.
 
@@ -893,13 +898,10 @@ button:focus {
 
  * const chatroomId = this.element.dataset.chatroomId;: This line extracts the chatroomId from the dataset of the HTML element to which this controller is connected. It assumes that there's an HTML element with a data-chatroomId attribute containing the chatroom ID.
 
- * consumer.subscriptions.create(...):
-
- * This section establishes a WebSocket connection to a chat channel using Action Cable. It subscribes to the chat channel associated with a 
- specific chatroom ID.
+ * consumer.subscriptions.create(...): This section establishes a WebSocket connection to a chat channel using Action Cable. It subscribes to the chat channel associated with a specific chatroom ID
 
  * The room parameter is constructed as "chat_${chatroomId}", so it subscribes to a channel named after the chatroom ID.
-  received: this._cableReceived.bind(this) specifies a callback function to handle messages received over the WebSocket connection. The 
+  received: this._cableReceived.bind(this) specifies a callback function to handle messages received over the WebSocket connection.The 
   _cableReceived method is expected to process incoming data.
 
  * open_chat Method: open_chat(event) { ... }: This method is triggered when an event (likely a click event) occurs on an HTML element associated with this controller.
@@ -914,7 +916,8 @@ button:focus {
 
  * Now go to the app/channels/chat_channel.rb and update this code.
 
-   ` def subscribed
+ ```
+    def subscribed
      chatroom_id = params[:room].split('_')[1]
      chatroom = Chatroom.find_by(id: chatroom_id) if chatroom_id.present?
 
@@ -923,53 +926,48 @@ button:focus {
       else
         reject # This will prevent the subscription if the chatroom is not found.
       end
-   end`
+   end
+  ```
 
- * Run rails assets:precompile and then open the browser and go to the messages page. Here you can see your connected user which is accept your  connection request. When you click on the that username you can see the error in the terminal. 
+ * Run rails assets:precompile and then open the browser and go to the messages page. Here you can see your connected user which is accept your  connection request. When you click on the that username you can see the error in the terminal.
 
-  `Reflex Chat#open_chat failed: undefined method `open_chat' for class `ChatReflex' [http://localhost:3000/messages]`
+ `Reflex Chat#open_chat failed: undefined method `open_chat' for class `ChatReflex' [http://localhost:3000/messages]`
 
- * This error occurs because right now we don't have out open_chat method in our chat_reflex.rb file. So for solving this go to the chat_reflex.rb file and create open_chat method and past this code.
+ *  This error occurs because right now we don't have out open_chat method in our chat_reflex.rb file. So for solving this go to the chat_reflex.rb file and create open_chat method and past this code.
 
-  `delegate :current_user, to: :connection
+ ```
+    delegate :current_user, to: :connection
+    def open_chat(user_id)
+      user2 = User.find(user_id)
+      chatroom = find_chatroom(user2)
+      messages = chatroom ? chatroom.messages.includes(:user).order(created_at: :asc) : []
+      
+      render_chat_window(chatroom, user2, messages)
+    end
+    
+    private
+    def find_chatroom(user)
+       Chatroom.includes(:messages).between_users(current_user, user).first
+    end
 
+    def render_chat_window(chatroom, user, messages)
+      morph "#chat-window-container", render(partial: "chat_window", locals: {
+        messages: messages, chatroom: chatroom, other_user: user
+      })
+    end
+  ```
 
-  def open_chat(user_id)
-    user2 = User.find(user_id)
-    chatroom = find_chatroom(user2)
-    messages = chatroom ? chatroom.messages.includes(:user).order(created_at: :asc) : []
+ * delegate :current_user, to: :connection: This line uses the delegate method to delegate the current_user method call to the connection object. In this context, the connection object represents the WebSocket connection between the client and the server.
 
-    render_chat_window(chatroom, user2, messages)
-  end
+ * Essentially, it allows you to access the current_user method in your Reflex class (not shown here) by calling it on self, as if it were a
+   method of your Reflex class. This delegation is often used to access the currently authenticated user within WebSocket-related code.
 
-  private
+ * def open_chat(user_id): This method is defined to handle the opening of a chat with a specified user. It takes a user_id as an argument, indicating the ID of the user with whom the chat should be opened.
 
-  def find_chatroom(user)
-    Chatroom.includes(:messages).between_users(current_user, user).first
-  end
-
-  def render_chat_window(chatroom, user, messages)
-    morph "#chat-window-container", render(partial: "chat_window", locals: {
-      messages: messages, chatroom: chatroom, other_user: user
-    })
-  end`
-
-  * delegate :current_user, to: :connection:
-
-  * This line uses the delegate method to delegate the current_user method call to the connection object. In this context, the connection object represents the WebSocket connection between the client and the server.
-
-  * Essentially, it allows you to access the current_user method in your Reflex class (not shown here) by calling it on self, as if it were a 
-method of your Reflex class. This delegation is often used to access the currently authenticated user within WebSocket-related code.
-
-  * def open_chat(user_id):
-
-  * This method is defined to handle the opening of a chat with a specified user. It takes a user_id as an argument, indicating the ID of the 
-user with whom the chat should be opened.
-
-  * user2 = User.find(user_id): This line fetches the User record from the database based on the user_id provided as an argument. user2 will represent the user with whom the chat is being opened.
+ * user2 = User.find(user_id): This line fetches the User record from the database based on the user_id provided as an argument. user2 will represent the user with whom the chat is being opened.
 
  * chatroom = find_chatroom(user2): This line calls the find_chatroom method (explained below) to find or create a chatroom between the currently authenticated user (current_user) and user2.
- 
+
  * messages = chatroom ? chatroom.messages.includes(:user).order(created_at: :asc) : []: This line fetches the messages associated with the chatroom, if it exists. It includes the associated users and orders the messages by their creation timestamp in ascending order.
 
  * If there's no chatroom (i.e., chatroom is nil), an empty array is assigned to messages.
@@ -980,9 +978,11 @@ user with whom the chat should be opened.
 
  * The between_users scope (not shown here) is likely defined on the Chatroom model to find chatrooms involving two specific users. for defining the scop go to the chatroom model.
 
-  ` scope :between_users, ->(user1, user2) {
+ ```
+   scope :between_users, ->(user1, user2) {
     where('(user1_id = ? AND user2_id = ?) OR (user1_id = ? AND user2_id = ?)', user1.id, user2, user2, user1.id)
-  }`
+  }
+ ```
 
  * def render_chat_window(chatroom, user, messages): This private method is responsible for rendering the chat window. It likely uses the StimulusReflex morph method to update the HTML content of a specific DOM element (likely identified by the CSS selector "#chat-window-container") with the chat window HTML template.
 
@@ -992,11 +992,12 @@ user with whom the chat should be opened.
 
  * Here you can see we used **#chat-window-container** element where we render our chat_window page. So we need to update some code in the message index file. after **<!-- chatlist -->** past this code.
 
-  `<div class="chatbox showbox" id="chat-window-container"></div>`
+ `<div class="chatbox showbox" id="chat-window-container"></div>`
 
  * Now create _chat_window.html.erb file in the messages folder. and past this code.
 
-   `<div class="modal-dialog-scrollable chat-window" data-controller='chat' data-chatroom-id="<%= chatroom.id %>" data-other-user-id= <%= other_user.id %>>
+ ```
+    <div class="modal-dialog-scrollable chat-window" data-controller='chat' data-chatroom-id="<%= chatroom.id %>" data-other-user-id= <%= other_user.id %>>
   <div class="modal-content">
     <div class="msg-head">
       <div class="row">
@@ -1055,9 +1056,11 @@ user with whom the chat should be opened.
       <% end %>
     </div>
   </div>
-</div>`
+</div>
+```
 
- * It has several data attributes used by Stimulus, such as data-controller, data-chatroom-id, and data-other-user-id, which are likely used for tracking and managing the chat window's behavior and state.
+ * It has several data attributes used by Stimulus, such as data-controller, data-chatroom-id, and data-other-user-id, which are likely used 
+ for tracking and managing the chat window's behavior and state.
 
  * Inside this section, there's an empty <div> with data-reflex attributes. It's likely used for updating messages via StimulusReflex when clicked. The data-other_user_id attribute appears to store the ID of the chat partner.
 
@@ -1071,9 +1074,10 @@ user with whom the chat should be opened.
 
  * Right now if you type anything in the text field and click on send button there is nothing happend. Because we don't have create_message method in our controller and reflex file. So go to chat_controller.js file and chat_reflex.rb file and then past this code.
 
-  **chat_controller.js**
+ **chat_controller.js**
 
-  `create_message(event) {
+ ```
+    create_message(event) {
     event.preventDefault();
     const otherUserId = event.target.dataset.otherUserId;
     if (this.isActionCableConnectionOpen()) {
@@ -1097,9 +1101,10 @@ user with whom the chat should be opened.
         console.log("Element not found");
       }
     }, 200); // Adjust the debounce delay as needed
-  }`
- 
-  * _cableReceived() Method: This method is likely a callback function that is automatically called when the client receives a message or an update via the Action Cable WebSocket connection.
+  }
+ ```
+
+ * _cableReceived() Method: This method is likely a callback function that is automatically called when the client receives a message or an update via the Action Cable WebSocket connection.
 
  * It starts by clearing any existing debounce timer to prevent rapid consecutive updates.
 
@@ -1117,7 +1122,8 @@ user with whom the chat should be opened.
 
   **chat_reflex.rb **
 
-  `# frozen_string_literal: true
+  ```
+    # frozen_string_literal: true
 
 class ChatReflex < ApplicationReflex
 
@@ -1183,34 +1189,39 @@ class ChatReflex < ApplicationReflex
     cable_ready.broadcast
   end
 end
-`
+```
 
  * broadcast_message(message, chatroom): This method broadcasts the new message to the appropriate chatroom using Action Cable.
 
  * When this line of code is executed, it sends the message.message to all clients subscribed to the "chat_#{chatroom.id}" channel, effectively broadcasting the message to all users in that chatroom. This is how real-time chat functionality is implemented in a Ruby on Rails application using Action Cable.
 
  * Clients that are subscribed to the channel will receive the message and can update their chat interface to display the new message in real-time, allowing users to have a synchronous chat experience without needing to refresh the page.
- 
- `cable_ready['chat'].morph(
+
+ ```
+    cable_ready['chat'].morph(
       selector: '[data-reflex="click->chat#update_messages"]',
       html: render(partial: 'message', locals: { messages: messages })
     )
-    cable_ready.broadcast`
+    cable_ready.broadcast
+ ```
 
  * This code is used to update the chat messages in real-time on the client side. When triggered, it identifies the DOM element to be updated and prepares the HTML content to replace the existing content. It then broadcasts this update to the client using Action Cable, and on the client side, StimulusReflex processes the update and applies it to the specified DOM element, resulting in a real-time update of chat messages in the user's interface.
 
  * html: render(partial: 'message', locals: { messages: messages }): This defines the HTML content that should replace the content of the selected DOM element. It renders a partial named 'message' and passes it a local variable called messages containing the updated chat messages. This likely generates the HTML for displaying the chat messages.
 
  * Here we need to create _message.html.erb file in the messages folder to update the message. And past this code 
-   
-   `<% messages.each do |message| %>
+
+ ```
+   <% messages.each do |message| %>
     <% end %>
-    `
+ ```
 
- * Right now when you go to the messages page there is no recent chatroom open by default. For that we need to find most recent chatroom. We need to update our messages index action for getting most recent chatroom where last chat performed. For that go to controllers/messages and in the index action update this code.
+ * Right now when you go to the messages page there is no recent chatroom open by default. For that we need to find most recent chatroom. We 
+  need to update our messages index action for getting most recent chatroom where last chat performed. For that go to controllers/messages and 
+  in the index action update this code.
 
-
-` def index
+ ```
+   def index
     @received_connections = Connection.includes(:received).where(connected_user_id: current_user.id, status: 'accepted')
     @requested_connections = Connection.includes(:requested).where(user_id: current_user.id, status: 'accepted')
 
@@ -1244,28 +1255,30 @@ end
       @messages = []
       @user = nil
     end
-  end`
+  end
+```
 
-  * And go to the messages/index.html.erb and update this div.
-   
-    `<div class="chatbox showbox" id="chat-window-container">
+ * And go to the messages/index.html.erb and update this div.
+
+ ```
+    <div class="chatbox showbox" id="chat-window-container">
               <%= render partial: 'chat_window', locals: {messages: @messages, chatroom: @chatroom, other_user: @user} %>
-            </div>`
+            </div>
+ ```
 
-  * This controller action initializes instance variables to load accepted connections, prepares a SQL query to find the most recent chatroom based on the user's chat history, and assigns the chatroom, messages, and other user information to instance variables for rendering in the view. It's likely used to display the most recent chatroom and its messages when a user accesses the chat interface in your application.
+ * This controller action initializes instance variables to load accepted connections, prepares a SQL query to find the most recent chatroom based on the user's chat history, and assigns the chatroom, messages, and other user information to instance variables for rendering in the view. It's likely used to display the most recent chatroom and its messages when a user accesses the chat interface in your application.
 
  * There are some icons missing in the chat page design. For solving this go to layouts/application.html.erb and past this link.
-  
-   `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />`
 
-
-
-
+ ```
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+```
 
 
 
  
 
+
+
   
-
-
+     
