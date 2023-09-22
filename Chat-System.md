@@ -866,6 +866,7 @@ button:focus {
       export default class extends Controller {
         connect() {
           StimulusReflex.register(this)
+          this.debounceTimer = null;
         }
 
         initialize() {
@@ -1292,7 +1293,129 @@ end
 
    `import '@rails/activestorage';`
 
- * We n
+ * We setup all the settings which we need for active storage. Now we change some code and view fiels.
+
+ * Now go to the message model and add has_one_attached method.
+
+   `has_one_attached :cover_image`
+
+ * Go to the messages/_chat_window.html.erb file and update this code.
+
+
+  ```
+     // After message input field past this code
+     
+     <div class="input-group-append">
+            <div class="custom-file">
+              <input type="file" class="custom-file-input" id="message_image" name="cover_image" style="display: none;">
+              <label class="custom-file-label" for="message_image">
+                <i class="fas fa-paperclip"></i>
+              </label>
+            </div>
+          </div>
+          <%= hidden_field_tag :cover_image_key %>
+
+    // In the messages loop after the i element put this code.
+    <div>
+                <% if message.cover_image.attached? %>
+                  <%= image_tag message.cover_image, class: 'chat-img' %>
+                <% end %>
+              </div>
+```
+
+ * Now go to the chat_controller.js file and update some code.
+
+
+  ```
+   connect() {
+    StimulusReflex.register(this)
+    this.debounceTimer = null;
+
+    const fileInput = this.element.querySelector("#message_image");
+
+    fileInput.addEventListener('change', this.handleFileSelection.bind(this));
+  }
+  
+  handleFileSelection(event) {
+    const file = event.target.files[0];
+    const otherUserId = event.target.nextElementSibling.dataset.otherUserId;
+    if (file) {
+      const upload = new ActiveStorage.DirectUpload(file, '/rails/active_storage/direct_uploads');
+
+      upload.create((error, blob) => {
+        if (error) {
+          // Handle error
+        } else {
+          // Construct the URL using the key
+          const uploadedFileUrl = `/rails/active_storage/blobs/${blob.key}`;
+
+          // Include the file object and uploadedFileUrl in the event data
+          const eventData = {
+            file: file,
+            uploadedFileUrl: uploadedFileUrl,
+          };
+          document.getElementById('cover_image_key').value = uploadedFileUrl;
+        }
+      });
+    }
+  }
+
+  create_message(event) {
+    event.preventDefault();
+    const otherUserId = event.target.dataset.otherUserId;
+    let image_key = null;
+    if(event.target.previousElementSibling.value != null){
+      image_key = event.target.previousElementSibling.value.split('/')[4];
+    }
+    if (this.isActionCableConnectionOpen()) {
+      this.stimulate('Chat#create_message', event.target, {image_key, otherUserId});
+      this.stimulate('Chat#update_messages', otherUserId);
+    } else {
+      console.log('ActionCable connection is not open yet. Waiting...');
+    }
+  }
+```
+  
+ * In the connect method we sets up an event listener for changes in the file input field.
+
+ * handleFileSelection(event): This function is called when a file is selected in the file input field. It retrieves the selected file, initiates a direct upload using ActiveStorage.DirectUpload, and constructs the URL for the uploaded file. It then sets the value of an element with the ID 'cover_image_key' to the uploaded file URL.
+
+ * Overall, this code helps manage file uploads and message creation within a chat application and leverages Stimulus.js and StimulusReflex to handle user interactions and updates. It appears to be part of a broader chat application where users can send messages and upload images.
+
+ * Now we need to update some code in our chat_reflex.rb file. Because we update the create_message method bit more in the js file. Go to chat_reflex.rb file and update this code.
+
+ ```
+   def create_message(data)
+    image_key = data['image_key']
+    chatroom = find_chatroom(data['otherUserId'])
+
+    if chatroom
+      message = create_message_in_chatroom(chatroom, image_key)
+      broadcast_message(message, chatroom)
+      open_chat(data['otherUserId'])
+    end
+  end
+
+  def create_message_in_chatroom(chatroom, image_key)
+    blob = ActiveStorage::Blob.find_by(key: image_key)
+    message = chatroom.messages.build
+    message.message = params[:message]['message'] if params.present? && params[:message].present?
+    message.user = current_user
+    message.cover_image.attach(blob)
+    message.save(validate: false)
+    return message
+  end
+
+  messages = chatroom ? chatroom.messages.includes(:user, cover_image_attachment: :blob).order(created_at: :asc) : []
+
+ ```
+ * 
+
+
+
+   
+ 
+   
   
    
     
