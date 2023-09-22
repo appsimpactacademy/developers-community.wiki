@@ -1274,6 +1274,32 @@ end
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 ```
 
+ 8. Now we adding upload attachment feature in our chat system. for this we used active storage direct upload javascript event. Becuase stimulus reflex is not supported uploading files feature.
+
+ * For this we need to change some in our **chat_controller.js** and **chat_reflex.rb**  and view files.
+
+ * First we need to install active storage into our application. For this run this command.
+
+   `bin/rails active_storage:install`
+
+ * After running this run rails assets:precompile it will add all usefule tables into our schema file.
+
+ * Now we need to pin the active storage in the importmap.rb file. Go to importmap.rb file and past the line
+
+   `pin "@rails/activestorage", to: "activestorage"`
+
+ * After that we need to import it into our index.js file. Go to javascript/controllers/index.js file and past this line.
+
+   `import '@rails/activestorage';`
+
+ * We n
+  
+   
+    
+ 
+
+ 
+
 
 
  
