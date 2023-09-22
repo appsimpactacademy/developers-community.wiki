@@ -1409,25 +1409,6 @@ end
   messages = chatroom ? chatroom.messages.includes(:user, cover_image_attachment: :blob).order(created_at: :asc) : []
 
  ```
- * 
+ * Now we done with all the setup. run rails assets:precompile and then test the upload attachment feature.
 
-
-
-   
- 
-   
-  
-   
-    
- 
-
- 
-
-
-
- 
-
-
-
-  
-     
+ ### Thanks for reading this page.
