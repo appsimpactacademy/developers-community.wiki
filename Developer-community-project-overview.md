@@ -34,7 +34,7 @@ Developer Community is the place where you can build connections, share knowledg
 
 Developer Community with these step-by-step guides on utilizing its powerful features.
 
-**Authentication Options:**
+### ## Authentication Options:
 
 * Sign up and log in using your preferred method, whether it's email, Send OTP, social media, or other options.
 * Step-by-step instructions on registration and authentication
