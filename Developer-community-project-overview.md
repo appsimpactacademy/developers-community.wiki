@@ -137,6 +137,26 @@ Start conversing and building valuable professional relationships within our cha
 
 * These notifications are designed to keep you updated on the interactions and engagement within your community.
 
+### ## Job post:
+
+In this section you can post jobs and see other user jobs. You can also filter jobs based on their categories.
+
+### ## Search feature:
+
+* Developer Community offers a powerful and comprehensive search tool that empowers you to find relevant content, users, jobs, and events with ease.
+
+* The search feature enables you to find upcoming events in the tech industry, helping you stay informed and connected.
+
+* Job seekers can explore job opportunities by using the search feature to find positions that match their skills and interests. Employers can also use it to locate potential candidates.
+
+* Find and connect with users across the platform. Whether you're seeking collaboration, mentorship, or simply expanding your network, the search tool helps you discover like-minded individuals.
+
+* Looking for specific posts or discussions? The search functionality allows you to find relevant posts, articles, and discussions related to your interests.
+
+Developer Community's "Search Everything" feature promotes efficiency and connectivity by ensuring you can quickly access the content, connections, and opportunities that matter most to you.
+
+
+
 
 
 
