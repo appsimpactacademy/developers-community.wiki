@@ -105,6 +105,25 @@ Connecting with others. Explore, connect, and expand your professional network o
 
 Start conversing and building valuable professional relationships within our chat system. Explore connections, share insights, and communicate effortlessly on Developer Community.
 
+### ## Add Posts:
+
+* On Developer Community, you have the power to create and manage your posts effortlessly. Share your thoughts, updates, and insights with your network.
+
+* Sort posts based on your preferences, whether it's by the newest, oldest, or in alphabetical order. Find the content that matters most to you.
+
+* Our platform offers an array of interaction options, much like LinkedIn.
+
+* You can comment on posts, express your appreciation by liking them, or share them on Facebook and Twitter to reach a broader audience.
+
+* Send posts directly to other users to spark conversations and collaboration. You can also repost content from other users to share their valuable insights.
+
+* Manage your feed with the ability to hide and unhide posts according to your interests.
+
+* Every post on Developer Community displays the total number of likes and comments, providing you with insights into its popularity.
+
+* Clicking on a particular post takes you to the show page, where you can view the post's complete details and engage with the comments and discussions surrounding it.
+
+
 
 
 
