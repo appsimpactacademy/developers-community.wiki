@@ -71,7 +71,7 @@ here's an explanation of the "Authentication Options" feature in a step-by-step 
  Choose the authentication method that best suits your preferences and enjoy a secure and hassle-free login experience on Developer 
  Community.
 
- ### Connect and Network:
+ ### ## Connect and Network:
 
 
 
