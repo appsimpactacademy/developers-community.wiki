@@ -123,6 +123,13 @@ Start conversing and building valuable professional relationships within our cha
 
 * Clicking on a particular post takes you to the show page, where you can view the post's complete details and engage with the comments and discussions surrounding it.
 
+### ## Profile management:
+
+* Here you can go to your profile update your profile, You can add or update your experience, skills, and other relevant information.
+
+
+
+
 
 
 
