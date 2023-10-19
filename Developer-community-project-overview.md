@@ -93,6 +93,28 @@ here's an explanation of the "Authentication Options" feature in a step-by-step 
 
 Connecting with others. Explore, connect, and expand your professional network on Developer Community.
 
+ ### ## Chat with Connections:
+
+* When you log in and go to the message tab, you'll find a list of your connected users in the sidebar. This list allows you to easily initiate conversations with those you're connected to.
+
+* Our chat feature enables you to send messages to your connections seamlessly.You can communicate using text, emojis, and even send attachments and images to enrich your conversations.
+
+* In the chat interface, you'll see the last message sent by each user, along with the time and date of the message.This snapshot view helps you stay up to date with your conversations.
+
+* Need to find a specific chat or user? Our search functionality makes it a easier. You can search for users by their usernames, locate messages by content, or even find chatroom's based on their discussions.
+
+Start conversing and building valuable professional relationships within our chat system. Explore connections, share insights, and communicate effortlessly on Developer Community.
+
+
+
+
+
+
+
+ 
+
+ 
+
 
 
 
