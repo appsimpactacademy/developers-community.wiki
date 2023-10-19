@@ -125,7 +125,20 @@ Start conversing and building valuable professional relationships within our cha
 
 ### ## Profile management:
 
-* Here you can go to your profile update your profile, You can add or update your experience, skills, and other relevant information.
+* Here you can see your profile. You can add or update your experience, skills, and other relevant information.
+
+* You can also navigate and explore other users' profiles, and use the information effectively.
+
+### ## Real-Time Notifications:
+
+* Developer Community keeps you informed with real-time notifications.
+
+* Whenever a user in your network comments on your posts, likes your content, or engages with your updates, you'll receive a notification.
+
+* These notifications are designed to keep you updated on the interactions and engagement within your community.
+
+
+
 
 
 
