@@ -87,5 +87,11 @@ here's an explanation of the "Authentication Options" feature in a step-by-step 
 
 * Here, you can review each request, accept or reject them, and decide who you'd like to connect with.
 
+* Your total number of connections is easily accessible on your profile. By clicking on this number, you can view the list of your connections.
+
+* Here you can see all mutual connection. Discover mutual connections within your network, facilitating even stronger professional relationships.
+
+
+
 
 
