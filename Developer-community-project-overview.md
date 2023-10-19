@@ -30,3 +30,5 @@ Key Features:
 
 Developer Community is the place where you can build connections, share knowledge, and grow in your professional journey. Join us today and explore the numerous opportunities waiting for you.
 
+
+### Connection feature
