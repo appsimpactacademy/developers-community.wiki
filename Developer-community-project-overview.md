@@ -91,6 +91,10 @@ here's an explanation of the "Authentication Options" feature in a step-by-step 
 
 * Here you can see all mutual connection. Discover mutual connections within your network, facilitating even stronger professional relationships.
 
+Connecting with others. Explore, connect, and expand your professional network on Developer Community.
+
+
+
 
 
 
