@@ -28,6 +28,8 @@ Welcome to Developer Community, your hub for networking and professional growth 
 
 12. Search Everything: Quickly find events, jobs, users, and posts through our robust search feature.
 
+13. creating page:- here you can create your own page like linkdin.
+
 Developer Community is the place where you can build connections, share knowledge, and grow in your professional journey. Join us today and explore the numerous opportunities waiting for you.
 
 ### Using Developer Community: A Feature-by-Feature Guide
@@ -156,8 +158,11 @@ In this section you can post jobs and see other user jobs. You can also filter j
 Developer Community's "Search Everything" feature promotes efficiency and connectivity by ensuring you can quickly access the content, connections, and opportunities that matter most to you.
 
 
+### ## Creating page:
 
+* Here you can create your own page like LinkedIn. you can add post under this page. 
 
+* You can follow and unfollow this page.
 
 
 
