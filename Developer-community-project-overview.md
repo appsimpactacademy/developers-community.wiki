@@ -188,7 +188,17 @@ Developer Community's "Search Everything" feature promotes efficiency and connec
 
 * You can add the events in this grouo.
 
+### ## Saved Jobs : 
 
+* You can save the job by clicking the saved jobs button on jobs.
+
+* You can see that saved jobs in a separate page.
+
+* You can remove the saved jobs from my saved jobs if you want.
+
+* You can directly visit on jobs show page in saved jobs by clicking on job title or job description.
+
+* If you save the same job again so it will show the error message.
 
 
  
