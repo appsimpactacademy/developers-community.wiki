@@ -178,8 +178,15 @@ Developer Community's "Search Everything" feature promotes efficiency and connec
 
 * User can also create the event directly from the calendar by clicking on current date or upcoming date on calendar. If the event is created in past date so it will show the error message.
 
+### ## Creating Group : 
 
+* Here you can create your own group like LinkedIn. 
 
+* You can add post under this group. And do the same thing like **Add Post** in this group.
+
+* You can follow and unfollow this group.
+
+* You can add the events in this grouo.
 
 
 
