@@ -28,7 +28,15 @@ Welcome to Developer Community, your hub for networking and professional growth 
 
 12. Search Everything: Quickly find events, jobs, users, and posts through our robust search feature.
 
-13. creating page:- here you can create your own page like linkdin.
+13. Creating page:- here you can create your own page like linkdin.
+
+14. Write Article:- here you can write the articles.
+
+15. Add Event:- here you can add the events directly or add the event from the calendar.
+
+16. Add Group:- here you can create your own group, add the post in group, add the event in group.
+
+17. Saved Jobs:- here you can saved the jobs. 
 
 Developer Community is the place where you can build connections, share knowledge, and grow in your professional journey. Join us today and explore the numerous opportunities waiting for you.
 
