@@ -167,12 +167,16 @@ Developer Community's "Search Everything" feature promotes efficiency and connec
 ### ## Write Article :
 
 * User can write the article & see all the articles.
+
 * Current user perform the CRUD (Create, Read, Update & Delete) with his own article. And see his own article in a separate page.
 
+### ## Add Event : 
 
+* User can add the event & see all the event in separate page or also see the events in calendar.
 
+* Current user perform the CRUD (Create, Read, Update & Delete) with his own event. And see his own event in a separate page.
 
-
+* User can also create the event directly from the calendar by clicking on current date or upcoming date on calendar. If the event is created in past date so it will show the error message.
 
 
 
